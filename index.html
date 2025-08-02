@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Multiplicar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+    }
+
+    input {
+      margin-top: 50px;
+      padding: 10px;
+      font-size: 1rem;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    ul#resultado {
+      margin-top: 20px;
+      list-style: none;
+      padding: 0;
+    }
+
+    ul#resultado li {
+      padding: 5px;
+      background: #fff;
+      margin: 5px auto;
+      max-width: 300px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9rem;
+    }
+       #tema-aprendido {
+  color: #ff5722; /* naranja chillón, tú eliges el color */
+}
+
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>Tabla de Multiplicar</h1>
+    <input type="number" id="numero" placeholder="Escribe un número">
+    <button onclick="mostrarTabla()">Mostrar tabla</button>
+
+    <ul id="resultado"></ul>
+  </main>
+
+  <footer>
+    🎯 CELLES || DEV DG  – el 30 de Julio 2025 ||<br>
+    <script>
+      const fecha = new Date();
+      const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      document.write(
+        `Hoy es ${dias[fecha.getDay()]}, ${fecha.getDate()} de ${meses[fecha.getMonth()]} de ${fecha.getFullYear()} <br>`
+      );
+    </script>
+    <p><strong id="tema-aprendido">
+    😎💪 Bucle >> for >> li || JavaScript || ☑️</strong></p>
+   Derechos reservados © 
+  </footer>
+
+  <script>
+    function mostrarTabla() {
+      let numero = parseInt(document.getElementById('numero').value);
+      let lista = document.getElementById('resultado');
+      lista.innerHTML = ''; // Limpia la lista anterior
+
+      if (isNaN(numero)) {
+        return alert('Por favor escribe un número');
+      }
+
+      for (let i = 1; i <= 10; i++) {
+        let item = document.createElement('li');
+        item.textContent = `${numero} x ${i} = ${numero * i}`;
+        lista.appendChild(item);
+      }
+    }
+  </script>
+
+</body>
+</html>
